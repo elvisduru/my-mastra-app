@@ -1,0 +1,33 @@
+{
+  "name": "my-mastra-app",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "mastra dev",
+    "build": "mastra build",
+    "start": "mastra start"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "type": "module",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "@mastra/core": "^0.0.0-ai-v5-20250718021026",
+    "@mastra/libsql": "^0.11.0",
+    "@mastra/loggers": "^0.10.3",
+    "@mastra/mcp": "^0.10.7",
+    "@mastra/memory": "^0.0.0-ai-v5-20250718021026",
+    "@openrouter/ai-sdk-provider": "^1.0.0-beta.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.15",
+    "mastra": "^0.0.0-ai-v5-20250718021026",
+    "typescript": "^5.8.3"
+  }
+}
