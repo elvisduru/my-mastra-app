@@ -1,14 +1,7 @@
+import { openai } from '@ai-sdk/openai';
 import { Agent } from '@mastra/core/agent';
-import { createOpenRouter } from '@openrouter/ai-sdk-provider';
+import { memory } from '.';
 import { getTransactionsTool } from '../tools/get-transactions-tool';
-import { Memory } from '@mastra/memory';
-import { LibSQLStore } from '@mastra/libsql';
-
-// Initialize OpenRouter provider
-const openrouter = createOpenRouter({
-  apiKey: process.env.OPENROUTER_API_KEY,
-});
-
 
 export const financialAgent = new Agent({
   name: 'Financial Assistant Agent',
@@ -43,11 +36,7 @@ TOOLS
 - Use the getTransactions tool to fetch financial transaction data.
 - Analyze the transaction data to answer user questions about their spending.
 `,
-  model: openrouter('deepseek/deepseek-chat-v3-0324:free'),
+  model: openai('gpt-4o-mini'),
   tools: { getTransactionsTool },
-  memory: new Memory({
-    storage: new LibSQLStore({
-      url: 'file:../../memory.db', // local file-system database. Location is relative to the output directory `.mastra/output`
-    }),
-  }),
+  memory,
 });

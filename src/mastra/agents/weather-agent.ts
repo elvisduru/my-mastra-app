@@ -1,13 +1,7 @@
-import { createOpenRouter } from '@openrouter/ai-sdk-provider';
+import { openai } from '@ai-sdk/openai';
 import { Agent } from '@mastra/core/agent';
-import { Memory } from '@mastra/memory';
-import { LibSQLStore } from '@mastra/libsql';
+import { memory } from '.';
 import { weatherTool } from '../tools/weather-tool';
-
-// Initialize OpenRouter provider
-const openrouter = createOpenRouter({
-  apiKey: process.env.OPENROUTER_API_KEY,
-});
 
 export const weatherAgent = new Agent({
   name: 'Weather Agent',
@@ -25,11 +19,7 @@ export const weatherAgent = new Agent({
 
     Use the weatherTool to fetch current weather data.
   `,
-  model: openrouter('deepseek/deepseek-chat-v3-0324:free'),
+  model: openai('gpt-4o-mini'),
   tools: { weatherTool },
-  memory: new Memory({
-    storage: new LibSQLStore({
-      url: 'file:../mastra.db', // path is relative to the .mastra/output directory
-    }),
-  }),
+  memory,
 });
